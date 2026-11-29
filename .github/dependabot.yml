@@ -10,8 +10,12 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      github-actions-patch:
+        patterns: ['*']
+        update-types: [patch]
       github-actions:
         patterns: ['*']
+        update-types: [major, minor]
 
   - package-ecosystem: npm
     directories:
@@ -25,8 +29,12 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      npm-patch:
+        patterns: ['*']
+        update-types: [patch]
       npm:
         patterns: ['*']
+        update-types: [major, minor]
 
   - package-ecosystem: swift
     directories:
@@ -38,5 +46,9 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      swift-patch:
+        patterns: ['*']
+        update-types: [patch]
       swift:
         patterns: ['*']
+        update-types: [major, minor]
