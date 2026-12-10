@@ -76,7 +76,7 @@ jobs:
         name: Use the same Node version as the installer
         run: |
           python3 -c 'import json, os; print("version=" + json.load(open("packaging/node-runtime.json"))["version"], file=open(os.environ["GITHUB_OUTPUT"], "a"))'
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ steps.node.outputs.version }}
           # The npm installs are small; skipping their cache keeps a signed release off cached state.
