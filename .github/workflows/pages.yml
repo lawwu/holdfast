@@ -65,14 +65,11 @@ jobs:
         with:
           ref: ${{ needs.resolve.outputs.revision }}
           persist-credentials: false
-      - uses: actions/setup-node@v7.2.0
+      - uses: lawwu/actions/npm-ci@v1.1.0
         with:
           node-version: '24.22.2'
-          # This job builds the artifact Pages deploys, so it doesn't restore cached state.
-          package-manager-cache: false
-      - name: Install documentation dependencies
-        working-directory: Website
-        run: npm ci --ignore-scripts --no-audit --no-fund
+          working-directory: 'Website'
+          ignore-scripts: 'true'
       - name: Build and check links
         working-directory: Website
         run: |
@@ -116,8 +113,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check this repository's Pages configuration
-        uses: actions/configure-pages@v6.0.0
-      - name: Deploy the tested documentation artifact
-        id: deployment
-        uses: actions/deploy-pages@v5.0.1
+      - id: deployment
+        uses: lawwu/actions/deploy-pages@v1.1.0
